@@ -12,7 +12,9 @@ if sys.argv[1:] in (["-h"], ["--help"]):
 if len(sys.argv) == 3 and sys.argv[1] == "--":
     del sys.argv[1]
 
+if len(sys.argv) > 2:
+    sys.exit('Quote paths with spaces and pass one argument')
 path = sys.argv[1] if len(sys.argv)>1 else sys.stdin.readline().rstrip('\n')
-if not path.startswith('/') or '\n' in path:
+if not path.startswith('/') or any(c in path for c in '\n\r\0'):
     sys.exit('Provide one absolute path')
 print(path.replace('\\',r'\134').replace(' ',r'\040').replace('\t',r'\011'))
